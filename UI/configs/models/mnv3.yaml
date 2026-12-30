@@ -1,10 +1,10 @@
-name: MobileNet-V3 Large
+name: MobileNet-V3 Small
 backend: pytorch
 loader: state_dict
-arch: mobilenet_v3_large
-weights_path: models/mnv3_large_best.pth
+arch: mobilenet_v3_small
+weights_path: models/mobilenet_v3_small_best.pth
 num_classes: 2
-class_names: ["Good_Cut", "Bad_Cut"]
+class_names: ["Bad_Cut", "Good_Cut"]
 use_hypernetwork: false
 preprocess:
   resize_shorter: 256

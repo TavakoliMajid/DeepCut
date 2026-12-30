@@ -2,9 +2,9 @@ name: EfficientNet-B7
 backend: pytorch
 loader: state_dict
 arch: efficientnet_b7
-weights_path: models/effb7_best.pth
+weights_path: models/EfficientNet_b7_March17.pth
 num_classes: 2
-class_names: ["Good_Cut", "Bad_Cut"]
+class_names: ["Bad_Cut", "Good_Cut"]
 use_hypernetwork: false
 preprocess:
   resize_shorter: 380

@@ -1,21 +1,42 @@
-name: EfficientNet-B7 (HN)
+name: EfficientNet-B7 (HN Ensemble)
 backend: pytorch
 loader: state_dict
 arch: efficientnet_b7
-weights_path: models/effb7_hn_best.pth
+weights_path:
+  - models/effb7_hn_fold1.pt
+  - models/effb7_hn_fold2.pt
+  - models/effb7_hn_fold3.pt
+  - models/effb7_hn_fold4.pt
+  - models/effb7_hn_fold5.pt
 num_classes: 2
-class_names: ["Good_Cut", "Bad_Cut"]
+class_names: ["Bad_Cut", "Good_Cut"]
 use_hypernetwork: true
 metadata:
   custom_model_class: EffB7HyperNetWrapper
   schema:
-    - key: patient_age
+    - key: magnification
       type: float
-      default: 55
-    - key: tissue_type
+      default: 20
+    - key: laser_power
+      type: float
+      default: 30
+    - key: laser_speed
+      type: float
+      default: 10
+    - key: laser_aperture
+      type: float
+      default: 2
+    - key: cut_method
       type: categorical
-      choices: ["brain","colon","liver"]
-      default: "brain"
+      choices: ["laser","blade","other"]
+      default: "laser"
+    - key: tissue
+      type: categorical
+      choices: ["brain","colon","liver","other"]
+      default: "other"
+    - key: final_pulse_power
+      type: float
+      default: 15
 preprocess:
   resize_shorter: 380
   center_crop: 380

@@ -2,9 +2,9 @@ name: ResNet-50
 backend: pytorch
 loader: state_dict
 arch: resnet50
-weights_path: models/resnet50_best.pth
+weights_path: models/Resnet50_big.pth   # or models/resnet_model.pth if that’s your best
 num_classes: 2
-class_names: ["Good_Cut", "Bad_Cut"]
+class_names: ["Bad_Cut", "Good_Cut"]
 use_hypernetwork: false
 preprocess:
   resize_shorter: 256

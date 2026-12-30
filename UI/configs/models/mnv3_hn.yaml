@@ -2,20 +2,36 @@ name: MobileNet-V3 Large (HN)
 backend: pytorch
 loader: state_dict
 arch: mobilenet_v3_large
-weights_path: models/mnv3_large_hn_best.pth
+weights_path: models/hn_mobilenetv3_large_best.pth
 num_classes: 2
-class_names: ["Good_Cut", "Bad_Cut"]
+class_names: ["Bad_Cut", "Good_Cut"]
 use_hypernetwork: true
 metadata:
   custom_model_class: MobileNetV3HyperNetWrapper
   schema:
-    - key: slide_temp_c
+    - key: magnification
       type: float
-      default: 22.0
-    - key: staining_proto
+      default: 20
+    - key: laser_power
+      type: float
+      default: 30
+    - key: laser_speed
+      type: float
+      default: 10
+    - key: laser_aperture
+      type: float
+      default: 2
+    - key: cut_method
       type: categorical
-      choices: ["proto1","proto2"]
-      default: "proto1"
+      choices: ["laser","blade","other"]
+      default: "laser"
+    - key: tissue
+      type: categorical
+      choices: ["brain","colon","liver","other"]
+      default: "other"
+    - key: final_pulse_power
+      type: float
+      default: 15
 preprocess:
   resize_shorter: 256
   center_crop: 224
