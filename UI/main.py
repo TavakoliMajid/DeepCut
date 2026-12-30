@@ -363,7 +363,7 @@ class RoiIntroDialog(QDialog):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("DeepCutQC-UI")
+        self.setWindowTitle("DeepCut-UI")
         self.resize(1220, 780)
 
         # compact font
@@ -371,7 +371,7 @@ class MainWindow(QMainWindow):
         f.setPointSizeF(10.8)
         self.setFont(f)
 
-        self.settings = QSettings("DeepCutLab", "DeepCutQCUI")
+        self.settings = QSettings("DeepCutLab", "DeepCutUI")
         start_mode = self.settings.value("theme_mode", "dark")  # dark/light
 
         self.registry = ModelRegistry()

@@ -1,8 +1,8 @@
-# DeepCutQC
+# DeepCut
 
 Deep learning quality control for laser microdissection (LMD) microscopy images.
 
-DeepCutQC classifies LMD screencast / microscopy images as **Good Cut** vs **Bad Cut** and supports real-time monitoring during acquisition. The project combines base CNN classifiers, metadata-driven hypernetworks, Grad-CAM explainability, and a PyQt6 desktop UI for live inference.
+DeepCut classifies LMD screencast / microscopy images as **Good Cut** vs **Bad Cut** and supports real-time monitoring during acquisition. The project combines base CNN classifiers, metadata-driven hypernetworks, Grad-CAM explainability, and a PyQt6 desktop UI for live inference.
 
 Developed during Majid Tavakoli's Medical Bioinformatics master's thesis at the University of Verona and research internship at the CECAD Imaging Facility, University of Cologne.
 
